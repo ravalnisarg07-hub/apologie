@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nashu 🩷</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Quicksand:wght@500;600&display=swap');
+
+  :root{
+    --pink-top:#ffe1ec;
+    --pink-bottom:#fff4f1;
+    --rose:#e2607f;
+    --rose-deep:#b8455f;
+    --blush:#f7b3c6;
+    --blush-2:#f6c9d7;
+    --paper:#fffaf7;
+    --ink:#5c3a4a;
+    --ink-soft:#9a7080;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html,body{
+    height:100%;
+    width:100%;
+    overflow-x:hidden;
+  }
+
+  body{
+    background:linear-gradient(180deg, var(--pink-top) 0%, var(--pink-bottom) 55%, var(--pink-top) 100%);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    font-family:'Quicksand', sans-serif;
+    padding:24px;
+  }
+
+  /* ---------- floating hearts ---------- */
+  #heartsBg{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .heart{
+    position:absolute;
+    bottom:-10vh;
+    left:var(--left, 50%);
+    font-size:var(--size, 20px);
+    color:var(--color, var(--blush));
+    opacity:0;
+    animation:floatUp var(--dur, 12s) linear forwards;
+    line-height:1;
+    user-select:none;
+  }
+
+  @keyframes floatUp{
+    0%{ transform:translateY(0) translateX(0) rotate(var(--rot, 0deg)); opacity:0; }
+    8%{ opacity:var(--op, 0.6); }
+    88%{ opacity:var(--op, 0.6); }
+    100%{ transform:translateY(-115vh) translateX(var(--drift, 0px)) rotate(var(--rot, 0deg)); opacity:0; }
+  }
+
+  /* ---------- scene ---------- */
+  .scene{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:520px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    perspective:900px;
+  }
+
+  /* ---------- envelope ---------- */
+  .envelope-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+    transition:opacity .5s ease, transform .5s ease;
+  }
+
+  .envelope-wrap.hidden{
+    opacity:0;
+    transform:scale(.9);
+    pointer-events:none;
+    position:absolute;
+  }
+
+  .envelope{
+    position:relative;
+    width:min(300px, 78vw);
+    height:min(196px, 51vw);
+    cursor:pointer;
+    perspective:700px;
+  }
+
+  .envelope-body{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(155deg, #fff 0%, #ffeef3 100%);
+    border-radius:14px;
+    box-shadow:0 18px 34px -12px rgba(184, 69, 95, 0.35), 0 2px 0 rgba(255,255,255,.6) inset;
+  }
+
+  .envelope-body::before,
+  .envelope-body::after{
+    content:'';
+    position:absolute;
+    bottom:0;
+    width:0;
+    height:0;
+    border-style:solid;
+  }
+
+  .envelope-body::before{
+    left:0;
+    border-width:0 0 78px 150px;
+    border-color:transparent transparent #ffe4ec transparent;
+  }
+
+  .envelope-body::after{
+    right:0;
+    border-width:78px 150px 0 0;
+    border-color:transparent #ffe4ec transparent transparent;
+  }
+
+  .envelope-flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:52%;
+    clip-path:polygon(0 0, 100% 0, 50% 100%);
+    background:linear-gradient(160deg, var(--blush-2), var(--blush));
+    transform-origin:top center;
+    transition:transform .7s cubic-bezier(.6,.05,.3,1);
+    transform-style:preserve-3d;
+    z-index:2;
+  }
+
+  .envelope.open .envelope-flap{
+    transform:rotateX(180deg);
+  }
+
+  .wax-seal{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:54px;
+    height:54px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ef7d97, var(--rose-deep));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:24px;
+    box-shadow:0 6px 14px rgba(184,69,95,.45);
+    z-index:3;
+    transition:transform .3s ease;
+  }
+
+  .envelope:hover .wax-seal{ transform:translate(-50%,-50%) scale(1.08); }
+  .envelope.open .wax-seal{ opacity:0; transform:translate(-50%,-50%) scale(.6); }
+
+  .tap-hint{
+    font-family:'Quicksand', sans-serif;
+    font-weight:600;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    font-size:.75rem;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- letter ---------- */
+  .letter{
+    position:relative;
+    width:100%;
+    max-width:520px;
+    background:var(--paper);
+    border-radius:20px;
+    padding:44px 38px 38px;
+    box-shadow:0 26px 60px -18px rgba(184,69,95,.4);
+    opacity:0;
+    transform:translateY(24px) scale(.96);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+
+  .letter.show{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+
+  .letter-title{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:3rem;
+    color:var(--rose);
+    text-align:center;
+    line-height:1;
+  }
+
+  .letter-subtitle{
+    font-family:'Caveat', cursive;
+    font-weight:500;
+    font-size:1.35rem;
+    color:var(--ink-soft);
+    text-align:center;
+    margin-top:6px;
+  }
+
+  .divider{
+    width:64px;
+    height:3px;
+    border-radius:3px;
+    background:var(--blush);
+    margin:20px auto 26px;
+  }
+
+  .letter-body p{
+    font-family:'Kalam', cursive;
+    font-size:1.15rem;
+    line-height:1.9;
+    color:var(--ink);
+    margin-bottom:18px;
+  }
+
+  .letter-body p:last-child{ margin-bottom:0; }
+
+  .closing{
+    margin-top:28px;
+    text-align:right;
+    font-family:'Caveat', cursive;
+    font-size:1.6rem;
+    color:var(--rose);
+  }
+
+  @media (max-width:480px){
+    .letter{ padding:34px 22px 28px; }
+    .letter-title{ font-size:2.3rem; }
+    .letter-body p{ font-size:1.05rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .heart{ animation:none; opacity:.45 !important; }
+    .envelope-flap, .letter, .envelope-wrap{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+  <div id="heartsBg"></div>
+
+  <div class="scene">
+    <div class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope" id="envelope">
+        <div class="envelope-body"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">&#9825;</div>
+      </div>
+      <div class="tap-hint">tap to open</div>
+    </div>
+
+    <div class="letter" id="letter">
+      <div class="letter-title">Sorry, Nashu 🩷</div>
+      <div class="letter-subtitle">ek choti si chitthi, tumhare liye</div>
+      <div class="divider"></div>
+      <div class="letter-body">
+        <p>Dekh Nashuuuuu you are very important person in my life and you are the one jissee me ankh bandh kar ke bhi bharosa kar sakta hu. you have a very special place in heart 🫠🫶.</p>
+        <p>and haaa i know ki me bohot sari galtiya kar ta jissee to naraz ya gusse hoti hai but me khud ko dhere dhere improve kar raha hu ik galti ya abhi bhi ho rahi hai like aj subhe jo kia,</p>
+        <p>but i promise ke me khud ko or acha banaunga and you will proud to having me.</p>
+        <p>haa me galtiya karu to tu naraz hone ka haqe hai but kabhi itna naraz maat hona ki kabhi baat na ho humari 🩷</p>
+      </div>
+      <div class="closing">— always your bestie</div>
+    </div>
+  </div>
+
+<script>
+  const heartsBg = document.getElementById('heartsBg');
+  const colors = ['#f7b3c6', '#e2607f', '#f6c9d7', '#e88ba3'];
+
+  function spawnHeart(burst){
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '&#9829;';
+    const size = burst ? (18 + Math.random()*26) : (12 + Math.random()*20);
+    heart.style.setProperty('--left', Math.random()*100 + '%');
+    heart.style.setProperty('--size', size + 'px');
+    heart.style.setProperty('--dur', (8 + Math.random()*9) + 's');
+    heart.style.setProperty('--drift', (Math.random()*80 - 40) + 'px');
+    heart.style.setProperty('--rot', (Math.random()*40 - 20) + 'deg');
+    heart.style.setProperty('--op', (0.35 + Math.random()*0.45).toFixed(2));
+    heart.style.setProperty('--color', colors[Math.floor(Math.random()*colors.length)]);
+    heart.addEventListener('animationend', () => heart.remove());
+    heartsBg.appendChild(heart);
+  }
+
+  for(let i=0;i<14;i++){ setTimeout(()=>spawnHeart(false), i*300); }
+  setInterval(()=>spawnHeart(false), 900);
+
+  const envelope = document.getElementById('envelope');
+  const envelopeWrap = document.getElementById('envelopeWrap');
+  const letter = document.getElementById('letter');
+  let opened = false;
+
+  envelope.addEventListener('click', () => {
+    if(opened) return;
+    opened = true;
+    envelope.classList.add('open');
+
+    for(let i=0;i<18;i++){ setTimeout(()=>spawnHeart(true), i*60); }
+
+    setTimeout(() => {
+      envelopeWrap.classList.add('hidden');
+      letter.classList.add('show');
+    }, 550);
+  });
+</script>
+
+</body>
+</html>
